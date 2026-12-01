@@ -1,0 +1,20 @@
+{% extends "portal/base.html" %}
+
+{% block content %}
+<h1>Instructor Dashboard</h1>
+<p>{{ instructor }}</p>
+
+<h2>My Courses</h2>
+{% for course in courses %}
+  <h3>{{ course.code }} - {{ course.title }} ({{ course.enrolled_count }} enrolled)</h3>
+  <ul>
+    {% for e in course.enrollments.all %}
+      <li>{{ e.student }}</li>
+    {% empty %}
+      <li>No students enrolled.</li>
+    {% endfor %}
+  </ul>
+{% empty %}
+  <p>No courses assigned.</p>
+{% endfor %}
+{% endblock %}
