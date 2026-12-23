@@ -4,10 +4,10 @@
     <title>Login page</title>
 </head>
 <body>
-    <form method=POST>
+    <form method="post">
         {% csrf_token %}
-        {% form_as_p%}
-        <button action="submit">Submit</button>
+        {{ form.as_p }}
+        <button type="submit">Submit</button>
     </form>
 </body>
 </html>
