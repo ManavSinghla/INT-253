@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login page</title>
+</head>
+<body>
+    <form method=POST>
+        {% csrf_token %}
+        {% form_as_p%}
+        <button action="submit">Submit</button>
+    </form>
+</body>
+</html>
